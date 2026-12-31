@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2026 Archive — Shanye</title>
+<meta name="description" content="An interactive archive of a psychotherapist's December 2026: agent experiments, a mindfulness game, tiny playable cards, and lessons measured instead of guessed.">
+<style>
+  :root{--bg:#0f1411;--panel:#182019;--panel2:#1e2a20;--ink:#eef3ec;--muted:#a9b8a6;--accent:#d9a441;--accent2:#7fb069;--line:#2c3a2e;--chip:#243126}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,"Times New Roman",serif}
+  a{color:var(--accent)}
+  header{max-width:880px;margin:0 auto;padding:56px 20px 8px}
+  .kicker{letter-spacing:.18em;text-transform:uppercase;font:600 12px/1.4 system-ui,sans-serif;color:var(--accent2)}
+  h1{font-size:clamp(34px,6vw,56px);line-height:1.08;margin:10px 0 6px}
+  .subtitle{font-style:italic;color:var(--muted);font-size:20px;margin:0 0 18px}
+  .intro{color:#d7e0d3;max-width:68ch}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px;font-family:system-ui,sans-serif}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .stat b{display:block;font-size:22px;color:var(--accent)}
+  .stat span{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .controls{position:sticky;top:0;background:rgba(15,20,17,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+  .controls-inner{max-width:880px;margin:0 auto;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:system-ui,sans-serif}
+  .filter{background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px}
+  .filter[aria-pressed="true"]{background:var(--accent);color:#1a1405;border-color:var(--accent);font-weight:700}
+  .filter:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+  input[type="search"]{flex:1;min-width:160px;background:var(--panel);border:1px solid var(--line);border-radius:999px;color:var(--ink);padding:7px 14px;font-size:14px}
+  main{max-width:880px;margin:0 auto;padding:10px 20px 30px}
+  .count{color:var(--muted);font:14px system-ui,sans-serif;margin:14px 0 4px}
+  ol.timeline{list-style:none;margin:0;padding:0;position:relative}
+  ol.timeline:before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  li.entry{position:relative;padding:18px 0 18px 34px}
+  li.entry:before{content:"";position:absolute;left:0;top:26px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--accent2)}
+  li.entry[data-type="learned"]:before{border-color:var(--accent)}
+  li.entry[data-type="submitted"]:before{border-color:#8ecae6}
+  .date{font:600 12px system-ui,sans-serif;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+  .badge{display:inline-block;font:700 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 9px;margin-left:8px;color:var(--accent2);vertical-align:1px}
+  h2{font-size:23px;line-height:1.3;margin:6px 0 6px}
+  .summary{color:#d7e0d3;margin:0 0 8px;max-width:70ch}
+  .lesson{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:10px 0;color:#f0e3c2;font-style:italic}
+  .status{font:14px system-ui,sans-serif;color:var(--muted)}
+  .tags{font:12px system-ui,sans-serif;color:var(--muted);margin-top:6px}
+  .links{font:14px system-ui,sans-serif;margin-top:6px}
+  .links a{margin-right:14px}
+  .empty{color:var(--muted);padding:30px 0;font-style:italic}
+  section.insights{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:26px 0}
+  section.insights h2{margin-top:0}
+  section.insights li{margin:8px 0;color:#d7e0d3}
+  .src{font:13px system-ui,sans-serif;color:var(--muted)}
+  footer{max-width:880px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font:14px system-ui,sans-serif}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">Build Your 2026 Archive · DEV New Year Challenge</p>
+  <h1 id="title">My 2026 Archive</h1>
+  <p class="subtitle" id="subtitle"></p>
+  <p class="intro" id="intro"></p>
+  <div class="stats" id="stats" aria-label="Archive statistics"></div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner" role="group" aria-label="Filter archive entries">
+    <button class="filter" data-filter="all" aria-pressed="true">All</button>
+    <button class="filter" data-filter="shipped" aria-pressed="false">Shipped</button>
+    <button class="filter" data-filter="submitted" aria-pressed="false">Submitted</button>
+    <button class="filter" data-filter="building" aria-pressed="false">Building</button>
+    <button class="filter" data-filter="learned" aria-pressed="false">Lessons</button>
+    <input type="search" id="search" placeholder="Search entries…" aria-label="Search entries">
+  </div>
+</div>
+
+<main>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ol class="timeline" id="timeline"></ol>
+  <p class="empty" id="empty" hidden>Nothing matches that filter yet. December was busy, but not that busy.</p>
+
+  <section class="insights" id="insights" hidden>
+    <h2>Patterns Gemini found in my December</h2>
+    <p class="src" id="insights-src"></p>
+    <ul id="insights-list"></ul>
+    <p class="src">Generated at build time by <code>generate-insights.mjs</code> using the Google Gemini API over <code>archive.json</code>. The deployed site is static; no API key reaches your browser.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with AI assistance, disclosed openly. Pending competition results are labelled pending — no wins are claimed here that have not happened.</p>
+</footer>
+
+<script>
+"use strict";
+const state = { filter: "all", query: "", entries: [] };
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+function matches(e){
+  if(state.filter!=="all" && e.type!==state.filter) return false;
+  if(!state.query) return true;
+  const hay=(e.title+" "+e.summary+" "+e.lesson+" "+e.tags.join(" ")).toLowerCase();
+  return state.query.toLowerCase().split(/\s+/).every(w=>hay.includes(w));
+}
+
+function render(){
+  const list=document.getElementById("timeline");
+  const shown=state.entries.filter(matches);
+  document.getElementById("count").textContent =
+    "Showing "+shown.length+" of "+state.entries.length+" entries";
+  document.getElementById("empty").hidden = shown.length>0;
+  list.innerHTML = shown.map(e=>`
+    <li class="entry" data-type="${esc(e.type)}">
+      <span class="date">${esc(e.date)}</span><span class="badge">${esc(e.type)}</span>
+      <h2>${esc(e.title)}</h2>
+      <p class="summary">${esc(e.summary)}</p>
+      <p class="lesson">${esc(e.lesson)}</p>
+      <p class="status">${esc(e.status)}</p>
+      ${e.links && e.links.length ? `<p class="links">${e.links.map(l=>`<a href="${esc(l.url)}" rel="noopener">${esc(l.label)} ↗</a>`).join("")}</p>` : ""}
+      <p class="tags">${e.tags.map(t=>"#"+esc(t)).join(" ")}</p>
+    </li>`).join("");
+}
+
+function renderStats(entries){
+  const by=t=>entries.filter(e=>e.type===t).length;
+  const stats=[
+    [entries.length,"entries archived"],
+    [by("shipped"),"shipped"],
+    [by("submitted"),"submitted, pending"],
+    [by("learned"),"hard lessons"],
+    ["-89.9%","tokens, measured"],
+    ["0","wins claimed early"]
+  ];
+  document.getElementById("stats").innerHTML =
+    stats.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("");
+}
+
+async function load(){
+  const res=await fetch("archive.json");
+  if(!res.ok) throw new Error("archive.json "+res.status);
+  const data=await res.json();
+  document.getElementById("title").textContent=data.title;
+  document.getElementById("subtitle").textContent=data.subtitle;
+  document.getElementById("intro").textContent=data.intro;
+  state.entries=data.entries.slice().sort((a,b)=>a.date.localeCompare(b.date));
+  renderStats(state.entries);
+  render();
+  try{
+    const ir=await fetch("insights.json");
+    if(ir.ok){
+      const ins=await ir.json();
+      if(Array.isArray(ins.insights) && ins.insights.length){
+        document.getElementById("insights").hidden=false;
+        document.getElementById("insights-src").textContent =
+          "Model: "+(ins.model||"Gemini")+" · generated "+(ins.generated_at||"at build time");
+        document.getElementById("insights-list").innerHTML =
+          ins.insights.map(i=>`<li>${esc(i)}</li>`).join("");
+      }
+    }
+  }catch(_){/* insights are optional */}
+}
+
+document.querySelectorAll(".filter").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed","false"));
+    btn.setAttribute("aria-pressed","true");
+    state.filter=btn.dataset.filter;
+    render();
+  });
+});
+document.getElementById("search").addEventListener("input",e=>{
+  state.query=e.target.value.trim();
+  render();
+});
+load().catch(err=>{
+  document.getElementById("count").textContent="Could not load archive.json ("+err.message+"). Serve this folder over HTTP, e.g. GitHub Pages.";
+});
+</script>
+</body>
+</html>

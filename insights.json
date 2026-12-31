@@ -1,0 +1,11 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "generated_at": "2026-12-31",
+  "source": "Google Gemini API (Google AI Studio), build-time over archive.json",
+  "insights": [
+    "In entries like \"A proposal I almost submitted over the character limit\" and \"A 10-page proposal, because 12 pages did not fit,\" you repeatedly run into strict structural limits right at the finish line, treating word and page counts as last-minute hurdles rather than early parameters.",
+    "Your professional background as a psychotherapist heavily shapes your work, from \"A mindfulness attention game, submitted\" to \"Classic paradigms as one-minute games,\" where you consistently build safeguards against diagnosis and streaks while turning clinical concepts into bite-sized interactions.",
+    "Across technical projects like \"GiftGuide: tracing an agent that burned 15x the tokens it needed\" and \"Never Pay Twice: governed shared memory for agents,\" you obsessively measure efficiency and report trade-offs transparently, showing a deep aversion to unmeasured bloat or hallucinated accuracy.",
+    "In creative pursuits like \"The film I refused to submit half-finished\" and \"Running a short-video account and a series of tiny playable cards,\" you maintain rigorous aesthetic and procedural gates—demanding proper lighting study or explicit AI labeling—before spending any production quota."
+  ]
+}
